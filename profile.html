@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profil — SolGate</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+<div class="dash-layout">
+<aside class="sidebar">
+  <div class="sb-logo"><a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none"><div class="logo-sq">SG</div><span style="font-size:18px;font-weight:900;color:#fff">SolGate</span></a></div>
+  <nav class="sb-nav">
+    <a href="dashboard.html" class="sb-item"><span class="sb-icon">🏠</span> Dashboard</a>
+    <a href="wallet.html"    class="sb-item"><span class="sb-icon">◎</span> Portfel</a>
+    <a href="withdrawal.html" class="sb-item"><span class="sb-icon">💸</span> Wypłata</a>
+    <a href="history.html"   class="sb-item"><span class="sb-icon">📋</span> Historia</a>
+    <a href="referral.html"  class="sb-item"><span class="sb-icon">👥</span> Polecaj</a>
+    <a href="profile.html"   class="sb-item active"><span class="sb-icon">⚙️</span> Profil</a>
+  </nav>
+  <div class="sb-foot"><button id="btn-logout" class="btn-outline" style="width:100%;padding:8px;font-size:13px">Wyloguj</button></div>
+</aside>
+<main class="dash-main">
+  <div class="dash-topbar"><div><h1>Profil</h1><div class="sub">Informacje o koncie</div></div></div>
+
+  <div class="kpi" style="margin-bottom:20px;padding:28px;border-radius:20px">
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--g));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0" id="p-avatar">?</div>
+      <div>
+        <div style="font-size:22px;font-weight:900;color:#fff" id="p-name">Ładowanie...</div>
+        <div style="color:var(--m);font-size:14px" id="p-email"></div>
+        <div style="margin-top:4px"><span id="p-level" style="color:var(--p);font-weight:700;font-size:13px">Lvl 1 · Beginner</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-row" style="margin-bottom:20px">
+    <div class="kpi"><div class="klbl">Łącznie zarobione</div><div class="kval kv-p" id="p-total">—</div><div class="ksub">punktów</div></div>
+    <div class="kpi"><div class="klbl">Reklamy łącznie</div><div class="kval kv-g" id="p-ads">—</div></div>
+    <div class="kpi"><div class="klbl">Kod polecający</div><div style="font-size:18px;font-weight:900;color:#fff;font-family:monospace;margin:6px 0" id="p-ref">—</div><div class="ksub" style="cursor:pointer;color:var(--p)" id="p-ref-copy">kopiuj</div></div>
+    <div class="kpi"><div class="klbl">Dołączył</div><div style="font-size:16px;font-weight:700;color:#fff;margin:6px 0" id="p-date">—</div></div>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px">
+    <h3 style="font-size:15px;margin-bottom:16px">Ustawienia konta</h3>
+    <a href="wallet.html" class="btn-outline" style="display:inline-flex;margin-right:12px;margin-bottom:10px;font-size:13px;padding:10px 18px">◎ Zarządzaj portfelem</a>
+    <a href="referral.html" class="btn-outline" style="display:inline-flex;margin-right:12px;margin-bottom:10px;font-size:13px;padding:10px 18px">👥 System polecania</a>
+    <a href="mailto:support@fenixproject.io" class="btn-outline" style="display:inline-flex;margin-bottom:10px;font-size:13px;padding:10px 18px">✉️ Kontakt z supportem</a>
+  </div>
+
+  <div style="margin-top:20px">
+    <button id="btn-logout2" class="btn-outline" style="padding:12px 28px;border-color:var(--pk);color:var(--pk)">Wyloguj się</button>
+  </div>
+</main>
+</div>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async()=>{
+  if(!isLoggedIn()){window.location.href='login.html';return;}
+  const d=await api('me');
+  if(d.error){logout();return;}
+  const u=d.user;
+  const ln=[1=>'Beginner',2=>'Explorer',3=>'Hunter',4=>'Veteran',5=>'Legend'];
+  document.getElementById('p-avatar').textContent=(u.display_name||'?')[0].toUpperCase();
+  document.getElementById('p-name').textContent=u.display_name||'Użytkownik';
+  document.getElementById('p-email').textContent=u.email||'';
+  document.getElementById('p-level').textContent='Lvl '+(u.level||1)+' · '+(ln[u.level]||'Beginner');
+  document.getElementById('p-total').textContent=(u.total_earned||0).toLocaleString('pl');
+  document.getElementById('p-ads').textContent=(u.ads_total||0).toLocaleString('pl');
+  document.getElementById('p-ref').textContent=u.referral_code||'—';
+  document.getElementById('p-date').textContent=u.created_at?new Date(u.created_at).toLocaleDateString('pl'):'—';
+  document.getElementById('p-ref-copy').onclick=()=>{
+    navigator.clipboard.writeText(u.referral_code||'');
+    document.getElementById('p-ref-copy').textContent='skopiowano ✓';
+    setTimeout(()=>document.getElementById('p-ref-copy').textContent='kopiuj',2000);
+  };
+  document.getElementById('btn-logout2').onclick=logout;
+});
+</script>
+</body></html>

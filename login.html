@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logowanie — SolGate</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login" style="background:var(--bg)">
+<div class="auth-page">
+<div class="auth-box">
+  <div class="auth-logo-wrap">
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none">
+      <div class="logo-sq">SG</div>
+      <span style="font-size:20px;font-weight:900;color:#fff">SolGate</span>
+    </a>
+  </div>
+  <h1>Zaloguj się</h1>
+  <div class="sub">Witaj z powrotem w SolGate</div>
+  <div class="alert" id="alert" style="display:none"></div>
+  <form id="login-form">
+    <div class="form-field">
+      <label>Adres email</label>
+      <input type="email" name="email" required placeholder="email@przykład.pl" autocomplete="email">
+    </div>
+    <div class="form-field">
+      <label>Hasło</label>
+      <input type="password" name="password" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn-neon form-submit">Zaloguj się</button>
+  </form>
+  <div class="form-alt">Nie masz konta? <a href="register.html">Zarejestruj się</a></div>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

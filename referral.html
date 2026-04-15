@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polecaj — SolGate</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="referral">
+<div class="dash-layout">
+<aside class="sidebar">
+  <div class="sb-logo"><a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none"><div class="logo-sq">SG</div><span style="font-size:18px;font-weight:900;color:#fff">SolGate</span></a></div>
+  <nav class="sb-nav">
+    <a href="dashboard.html" class="sb-item"><span class="sb-icon">🏠</span> Dashboard</a>
+    <a href="wallet.html"    class="sb-item"><span class="sb-icon">◎</span> Portfel</a>
+    <a href="withdrawal.html" class="sb-item"><span class="sb-icon">💸</span> Wypłata</a>
+    <a href="history.html"   class="sb-item"><span class="sb-icon">📋</span> Historia</a>
+    <a href="referral.html"  class="sb-item active"><span class="sb-icon">👥</span> Polecaj</a>
+  </nav>
+  <div class="sb-foot"><button id="btn-logout" class="btn-outline" style="width:100%;padding:8px;font-size:13px">Wyloguj</button></div>
+</aside>
+<main class="dash-main">
+  <div class="dash-topbar"><div><h1>System polecania</h1><div class="sub">Zapraszaj znajomych i zwiększaj zarobki</div></div></div>
+  <div class="alert" id="alert" style="display:none"></div>
+  <div class="kpi-row" style="margin-bottom:20px">
+    <div class="kpi" style="text-align:center;padding:28px">
+      <div class="klbl">TWÓJ KOD</div>
+      <div style="font-size:34px;font-weight:900;color:#fff;font-family:monospace;letter-spacing:.25em;margin:12px 0" id="ref-code">—</div>
+      <button onclick="navigator.clipboard.writeText(document.getElementById('ref-code').textContent);this.textContent='✓ Skopiowano!';setTimeout(()=>this.textContent='Kopiuj kod',2000)"
+        class="btn-outline" style="font-size:13px;padding:8px 20px">Kopiuj kod</button>
+    </div>
+    <div class="kpi" style="text-align:center">
+      <div class="klbl">Zaproszeni</div>
+      <div class="kval kv-g" id="ref-count">—</div>
+      <div class="ksub">użytkowników</div>
+    </div>
+    <div class="kpi" style="text-align:center">
+      <div class="klbl">Zaproszony przez</div>
+      <div style="font-size:18px;font-weight:700;color:#fff;margin:8px 0" id="ref-by">—</div>
+      <div class="ksub" id="ref-by-status">brak kodu zapraszającego</div>
+    </div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px">
+    <h3 style="font-size:15px;margin-bottom:14px">Wpisz kod zapraszającego</h3>
+    <form id="ref-form" style="display:flex;gap:12px;flex-wrap:wrap">
+      <input type="text" id="ref-input" placeholder="SG-AB12" maxlength="7"
+        style="flex:1;background:#090920;border:1px solid var(--bd);border-radius:12px;padding:12px 16px;color:#fff;font-size:16px;font-family:monospace;letter-spacing:.15em;outline:none;min-width:160px">
+      <button type="submit" class="btn-neon" style="padding:12px 24px">Zastosuj</button>
+    </form>
+    <p style="color:var(--h);font-size:12px;margin-top:10px">Za każde 10 reklam zaproszonego znajomego — bonus punktowy dla obu stron.</p>
+  </div>
+</main>
+</div>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async()=>{
+  if(!isLoggedIn()){window.location.href='login.html';return;}
+  const d=await api('me');
+  if(d.error){logout();return;}
+  const u=d.user;
+  document.getElementById('ref-code').textContent=u.referral_code||'—';
+  document.getElementById('ref-count').textContent=u.referral_count||0;
+  if(u.referred_by){
+    document.getElementById('ref-by').textContent=u.referred_by;
+    document.getElementById('ref-by-status').textContent='bonus aktywny ✓';
+    document.getElementById('ref-form').style.display='none';
+  }
+  document.getElementById('ref-form').onsubmit=async e=>{
+    e.preventDefault();
+    const code=document.getElementById('ref-input').value.trim().toUpperCase();
+    if(code===u.referral_code){showAlert('Nie możesz użyć własnego kodu','err');return;}
+    if(!/^SG-[A-Z0-9]{4}$/.test(code)){showAlert('Nieprawidłowy format (np. SG-AB12)','err');return;}
+    const r=await api('referral','POST',{code});
+    if(r.error){showAlert(r.error,'err');}
+    else{showAlert('Kod zastosowany! Bonus aktywny.','ok');setTimeout(()=>location.reload(),1500);}
+  };
+});
+</script>
+</body></html>

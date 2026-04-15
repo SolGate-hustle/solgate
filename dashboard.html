@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — SolGate</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+<div class="dash-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <div class="logo-sq">SG</div>
+      <span style="font-size:18px;font-weight:900;color:#fff">SolGate</span>
+    </a>
+  </div>
+  <nav class="sb-nav">
+    <a href="dashboard.html" class="sb-item active"><span class="sb-icon">🏠</span> Dashboard</a>
+    <a href="wallet.html"    class="sb-item"><span class="sb-icon">◎</span> Portfel</a>
+    <a href="withdrawal.html" class="sb-item"><span class="sb-icon">💸</span> Wypłata</a>
+    <a href="history.html"   class="sb-item"><span class="sb-icon">📋</span> Historia</a>
+    <a href="referral.html"  class="sb-item"><span class="sb-icon">👥</span> Polecaj</a>
+    <a href="profile.html"   class="sb-item"><span class="sb-icon">⚙️</span> Profil</a>
+  </nav>
+  <div class="sb-foot">
+    <div style="font-size:12px;color:var(--m);margin-bottom:8px">
+      <span id="d-name">Użytkownik</span><br>
+      <span id="d-level" style="color:var(--p);font-weight:700">Lvl 1 · Beginner</span>
+    </div>
+    <button id="btn-logout" class="btn-outline" style="width:100%;padding:8px;font-size:13px">Wyloguj</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="dash-main">
+  <div class="dash-topbar">
+    <div>
+      <h1>Witaj! 👋</h1>
+      <div class="sub">Zarabiaj punkty i wypłacaj SOL na Phantom Wallet</div>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="klbl">Punkty</div>
+      <div class="kval kv-p" id="d-points">—</div>
+      <div class="ksub" id="d-eur">— EUR</div>
+    </div>
+    <div class="kpi">
+      <div class="klbl">Zarobione łącznie</div>
+      <div class="kval" id="d-total">—</div>
+      <div class="ksub">punktów od startu</div>
+    </div>
+    <div class="kpi">
+      <div class="klbl">Reklamy</div>
+      <div class="kval kv-g" id="d-ads">—</div>
+      <div class="ksub">dziś / łącznie</div>
+    </div>
+    <div class="kpi">
+      <div class="klbl">Za reklamę</div>
+      <div class="kval kv-g"><span id="earn-hint-pts">10</span> pkt</div>
+      <div class="ksub">bieżący poziom</div>
+    </div>
+  </div>
+
+  <!-- WITHDRAWAL PROGRESS -->
+  <div class="prog-card">
+    <div class="prog-head">
+      <span>Postęp do wypłaty (50 EUR)</span>
+      <span id="bar-w-pct" style="color:var(--p)">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="bar-withdrawal" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--h);margin-top:5px">
+      <span id="bar-w-txt">0 / 5000 pkt</span>
+      <a href="withdrawal.html" id="btn-withdraw" class="btn-neon" style="display:none;padding:6px 16px;font-size:12px">Wypłać SOL →</a>
+    </div>
+  </div>
+
+  <!-- LEVEL PROGRESS -->
+  <div class="prog-card">
+    <div class="prog-head">
+      <span style="color:var(--p)" id="d-level2">Poziom 1 — Beginner</span>
+      <span id="bar-lv-pct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="bar-level" style="width:0%;background:var(--g)"></div></div>
+    <div style="text-align:right;font-size:11px;color:var(--h);margin-top:5px" id="bar-lv-txt"></div>
+  </div>
+
+  <!-- EARN BUTTON -->
+  <div class="earn-card">
+    <div class="earn-hint">Obejrzyj reklamę i zdobądź <strong id="earn-pts-lbl" class="kv-g">+10</strong> punktów</div>
+    <button id="earn-btn" class="earn-big">▶  Oglądaj reklamę</button>
+    <div class="earn-cd" id="earn-cd"></div>
+  </div>
+
+  <!-- RECENT WITHDRAWALS -->
+  <div class="tbl-card">
+    <div class="tbl-head">
+      <h3>Ostatnie wypłaty</h3>
+      <a href="history.html">Zobacz wszystkie →</a>
+    </div>
+    <table>
+      <thead><tr><th>Data</th><th>EUR</th><th>SOL</th><th>Adres</th><th>Status</th></tr></thead>
+      <tbody id="d-hist"><tr><td colspan="5" style="text-align:center;color:var(--h);padding:24px">Ładowanie...</td></tr></tbody>
+    </table>
+  </div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

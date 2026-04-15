@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolGate — Zarabiaj SOL | FenixProject</title>
+<meta name="description" content="Oglądaj reklamy i zarabiaj kryptowaluty SOL. Darmowa aplikacja Android.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <div class="logo-sq">SG</div>
+      <span>SolGate</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Funkcje</a>
+      <a href="#levels">Poziomy</a>
+      <a href="#stats" id="nav-stats">Statystyki</a>
+      <a href="login.html" class="btn-ghost">Zaloguj</a>
+      <a href="register.html" class="btn-neon">Zarejestruj</a>
+    </div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="bg-canvas"></canvas>
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-chip">
+        <span class="chip-dot"></span>
+        FenixProject · AnonNET · Live
+      </div>
+      <h1>Oglądaj reklamy.<br><span class="grad">Zarabiaj SOL.</span></h1>
+      <p>Pierwsza polska platforma gdzie użytkownicy zarabiają kryptowaluty za oglądanie reklam. Zero inwestycji.</p>
+      <div class="hero-btns">
+        <a href="SolGate.apk" class="btn-neon btn-xl" download>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-6 4h12v-2H6v2z"/></svg>
+          Pobierz APK
+        </a>
+        <a href="register.html" class="btn-outline btn-xl">Utwórz konto →</a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="hstat"><span id="hs-users">...</span><small>użytkowników</small></div>
+        <div class="hstat"><span id="hs-ads">...</span><small>reklam</small></div>
+        <div class="hstat"><span id="hs-paid">... EUR</span><small>wypłacono</small></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-ui">
+              <div class="app-header">
+                <div class="app-logo-sm">SG</div>
+                <span>SolGate</span>
+              </div>
+              <div class="app-points" id="demo-pts">0</div>
+              <div class="app-eur" id="demo-eur">0.00 EUR</div>
+              <div class="app-progress-wrap">
+                <div class="app-progress-bar"><div class="app-progress-fill" id="demo-bar" style="width:0%"></div></div>
+                <span>0 / 5000 pkt</span>
+              </div>
+              <div class="app-earn-btn">▶ Oglądaj reklamę</div>
+              <div class="app-level">Lvl 1 · Beginner</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-glow"></div>
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="sec-label">FUNKCJE</div>
+    <h2 class="sec-title">Wszystko czego potrzebujesz</h2>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(153,69,255,0.15);color:#9945FF">▶</div>
+        <h3>Reklamy Start.io</h3>
+        <p>Prawdziwe rewarded ads. Obejrzyj do końca — zdobywasz punkty. Cooldown 60s między reklamami.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(20,241,149,0.15);color:#14F195">◎</div>
+        <h3>Phantom Wallet</h3>
+        <p>Wypłata bezpośrednio na Twój Phantom Wallet. 5000 pkt = 50 EUR w SOL.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(0,194,255,0.15);color:#00C2FF">⬆</div>
+        <h3>System poziomów</h3>
+        <p>5 poziomów — im wyższy, tym więcej punktów za każdą reklamę. Beginner → Legend.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(255,153,0,0.15);color:#FF9900">👥</div>
+        <h3>Program polecający</h3>
+        <p>Zapraszaj znajomych unikalnym kodem. Oboje zyskujecie bonus punktowy.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(255,64,129,0.15);color:#FF4081">🔒</div>
+        <h3>Bezpieczne wypłaty</h3>
+        <p>Każda wypłata potwierdzana kodem email. Anti-bot, wykrywanie emulatorów.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(153,69,255,0.15);color:#9945FF">⭐</div>
+        <h3>VIP Premium</h3>
+        <p>Skróć cooldown i zwiększ zarobki o 50%. Plany od 50 zł/miesiąc.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section id="levels" class="section section-alt">
+  <div class="container">
+    <div class="sec-label">POZIOMY</div>
+    <h2 class="sec-title">Zarabiaj więcej z każdym poziomem</h2>
+    <div class="levels-row">
+      <div class="lv-card" style="--c:#9945FF">
+        <div class="lv-n">1</div>
+        <div class="lv-name">Beginner</div>
+        <div class="lv-pts">10 pkt</div>
+        <div class="lv-req">od startu</div>
+      </div>
+      <div class="lv-arrow">→</div>
+      <div class="lv-card" style="--c:#14F195">
+        <div class="lv-n">2</div>
+        <div class="lv-name">Explorer</div>
+        <div class="lv-pts">13 pkt</div>
+        <div class="lv-req">od 500 pkt</div>
+      </div>
+      <div class="lv-arrow">→</div>
+      <div class="lv-card" style="--c:#00C2FF">
+        <div class="lv-n">3</div>
+        <div class="lv-name">Hunter</div>
+        <div class="lv-pts">17 pkt</div>
+        <div class="lv-req">od 2000 pkt</div>
+      </div>
+      <div class="lv-arrow">→</div>
+      <div class="lv-card" style="--c:#FF9900">
+        <div class="lv-n">4</div>
+        <div class="lv-name">Veteran</div>
+        <div class="lv-pts">22 pkt</div>
+        <div class="lv-req">od 6000 pkt</div>
+      </div>
+      <div class="lv-arrow">→</div>
+      <div class="lv-card lv-legend" style="--c:#FF4081">
+        <div class="lv-n">5</div>
+        <div class="lv-name">Legend</div>
+        <div class="lv-pts">30 pkt</div>
+        <div class="lv-req">od 15000 pkt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE STATS -->
+<section id="stats" class="section">
+  <div class="container">
+    <div class="sec-label">STATYSTYKI NA ŻYWO</div>
+    <h2 class="sec-title">Platforma rośnie każdego dnia</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val grad" id="st-users">—</div>
+        <div class="stat-lbl">Aktywnych użytkowników</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val grad" id="st-ads">—</div>
+        <div class="stat-lbl">Obejrzanych reklam</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val grad" id="st-paid">—</div>
+        <div class="stat-lbl">EUR wypłacono użytkownikom</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIP -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="sec-label">VIP</div>
+    <h2 class="sec-title">Przyspiesz swoje zarobki</h2>
+    <div class="vip-grid">
+      <div class="vip-box">
+        <div class="vip-tier">FREE</div>
+        <div class="vip-price">0 zł<span>/mies.</span></div>
+        <ul>
+          <li>✓ Reklamy — cooldown 60s</li>
+          <li>✓ Poziomy 1-5</li>
+          <li>✓ Wypłaty SOL</li>
+          <li>✓ System polecający</li>
+          <li class="off">✗ Skrócony cooldown</li>
+          <li class="off">✗ Mnożnik punktów</li>
+        </ul>
+        <a href="register.html" class="btn-outline">Zacznij za darmo</a>
+      </div>
+      <div class="vip-box vip-featured">
+        <div class="vip-badge-top">POPULARNY</div>
+        <div class="vip-tier" style="color:#FF9900">VIP BASIC</div>
+        <div class="vip-price">50 zł<span>/mies.</span></div>
+        <ul>
+          <li>✓ Wszystko z Free</li>
+          <li>✓ Cooldown 45s</li>
+          <li>✓ +20% punktów</li>
+          <li>✓ Priorytetowe wypłaty</li>
+          <li>✓ Odznaka VIP</li>
+          <li class="off">✗ Maks. mnożnik</li>
+        </ul>
+        <a href="register.html" class="btn-neon">Wybierz Basic</a>
+      </div>
+      <div class="vip-box vip-premium">
+        <div class="vip-tier" style="color:#14F195">VIP PREMIUM</div>
+        <div class="vip-price">80 zł<span>/mies.</span></div>
+        <ul>
+          <li>✓ Wszystko z Basic</li>
+          <li>✓ Cooldown 30s</li>
+          <li>✓ +50% punktów</li>
+          <li>✓ Natychmiastowe wypłaty</li>
+          <li>✓ Dedykowany support</li>
+          <li>✓ Odznaka Premium ✦</li>
+        </ul>
+        <a href="register.html" class="btn-neon" style="background:linear-gradient(135deg,#14F195,#00C2FF);color:#000">Wybierz Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="section dl-section">
+  <div class="container" style="text-align:center">
+    <h2 class="sec-title">Gotowy żeby zacząć zarabiać?</h2>
+    <p style="color:var(--m);font-size:17px;margin:12px 0 32px">Pobierz APK, zainstaluj i oglądaj pierwszą reklamę w 2 minuty.</p>
+    <a href="SolGate.apk" class="btn-neon btn-xl" download style="display:inline-flex;gap:10px;align-items:center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341C17.26 15.341 17.046 15.248 16.88 15.063L12.484 10.18L8.087 15.063C7.913 15.248 7.699 15.341 7.446 15.341C7.192 15.341 6.978 15.248 6.804 15.063C6.63 14.878 6.543 14.657 6.543 14.4C6.543 14.143 6.63 13.922 6.804 13.737L12.009 7.959C12.174 7.774 12.388 7.681 12.651 7.681C12.913 7.681 13.127 7.774 13.293 7.959L18.498 13.737C18.671 13.922 18.758 14.143 18.758 14.4C18.758 14.657 18.671 14.878 18.497 15.063C18.322 15.248 18.108 15.341 17.854 15.341H17.523Z"/></svg>
+      Pobierz SolGate APK
+    </a>
+    <div style="margin-top:16px;color:var(--h);font-size:12px">
+      Android 7.0+ · Wymagane: Włącz instalację z nieznanych źródeł
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:10px">
+          <div class="logo-sq">SG</div><span>SolGate</span>
+        </div>
+        <p>Zarabiaj SOL oglądając reklamy.<br>FenixProject · AnonNET</p>
+      </div>
+      <div class="footer-col">
+        <h4>Aplikacja</h4>
+        <a href="SolGate.apk" download>Pobierz APK</a>
+        <a href="#features">Funkcje</a>
+        <a href="#levels">Poziomy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Konto</h4>
+        <a href="login.html">Logowanie</a>
+        <a href="register.html">Rejestracja</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <a href="mailto:support@fenixproject.io">support@fenixproject.io</a>
+        <a href="#stats">Status systemu</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> SolGate by FenixProject. Wszelkie prawa zastrzeżone.</span>
+      <span style="color:var(--h);font-size:11px">Powered by Solana · Start.io · AnonNET</span>
+    </div>
+  </div>
+</footer>
+
+<script src="three-bg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

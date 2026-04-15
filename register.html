@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rejestracja — SolGate</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="register" style="background:var(--bg)">
+<div class="auth-page">
+<div class="auth-box">
+  <div class="auth-logo-wrap">
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none">
+      <div class="logo-sq">SG</div>
+      <span style="font-size:20px;font-weight:900;color:#fff">SolGate</span>
+    </a>
+  </div>
+  <h1>Utwórz konto</h1>
+  <div class="sub">Dołącz do SolGate i zarabiaj SOL</div>
+  <div class="alert" id="alert" style="display:none"></div>
+
+  <!-- Step 1: Register -->
+  <div id="step-register">
+    <form id="reg-form">
+      <div class="form-field">
+        <label>Imię</label>
+        <input type="text" name="name" required placeholder="Twoje imię" minlength="2">
+      </div>
+      <div class="form-field">
+        <label>Adres email</label>
+        <input type="email" name="email" required placeholder="email@przykład.pl">
+      </div>
+      <div class="form-field">
+        <label>Hasło (min. 6 znaków)</label>
+        <input type="password" name="password" required minlength="6">
+      </div>
+      <button type="submit" class="btn-neon form-submit">Zarejestruj się →</button>
+    </form>
+    <div class="form-alt">Masz już konto? <a href="login.html">Zaloguj się</a></div>
+  </div>
+
+  <!-- Step 2: Verify code -->
+  <div id="step-verify" style="display:none">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:48px;margin-bottom:12px">✉️</div>
+      <p style="color:var(--m);font-size:14px;line-height:1.6">Wpisz 6-cyfrowy kod wysłany na Twój email.<br>Sprawdź folder SPAM jeśli nie widzisz.</p>
+    </div>
+    <form id="verify-form">
+      <div class="form-field">
+        <label>Kod weryfikacyjny</label>
+        <input type="number" name="code" required maxlength="6" class="code-in" placeholder="000000">
+      </div>
+      <button type="submit" class="btn-neon form-submit">Potwierdź kod</button>
+    </form>
+    <div class="form-alt"><a href="register.html">Zacznij od nowa</a></div>
+  </div>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historia — SolGate</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="history">
+<div class="dash-layout">
+<aside class="sidebar">
+  <div class="sb-logo"><a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none"><div class="logo-sq">SG</div><span style="font-size:18px;font-weight:900;color:#fff">SolGate</span></a></div>
+  <nav class="sb-nav">
+    <a href="dashboard.html" class="sb-item"><span class="sb-icon">🏠</span> Dashboard</a>
+    <a href="wallet.html"    class="sb-item"><span class="sb-icon">◎</span> Portfel</a>
+    <a href="withdrawal.html" class="sb-item"><span class="sb-icon">💸</span> Wypłata</a>
+    <a href="history.html"   class="sb-item active"><span class="sb-icon">📋</span> Historia</a>
+    <a href="referral.html"  class="sb-item"><span class="sb-icon">👥</span> Polecaj</a>
+  </nav>
+  <div class="sb-foot"><button id="btn-logout" class="btn-outline" style="width:100%;padding:8px;font-size:13px">Wyloguj</button></div>
+</aside>
+<main class="dash-main">
+  <div class="dash-topbar"><div><h1>Historia wypłat</h1><div class="sub">Wszystkie Twoje wnioski wypłat SOL</div></div></div>
+  <div class="tbl-card">
+    <table>
+      <thead><tr><th>Data</th><th>EUR</th><th>SOL</th><th>Adres wallet</th><th>Status</th><th>TX Hash</th></tr></thead>
+      <tbody id="hist-body"><tr><td colspan="6" style="text-align:center;color:var(--h);padding:32px">Ładowanie...</td></tr></tbody>
+    </table>
+  </div>
+</main>
+</div>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async()=>{
+  if(!isLoggedIn()){window.location.href='login.html';return;}
+  const d=await api('withdrawals');
+  const tb=document.getElementById('hist-body');
+  if(!d.withdrawals?.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--h);padding:32px">Brak wniosków wypłat</td></tr>';return;}
+  const sl={pending:'b-pend',paid:'b-paid',rejected:'b-rej',processing:'b-pend'};
+  const ll={pending:'Oczekuje',paid:'Wypłacono',rejected:'Odrzucono',processing:'W toku'};
+  tb.innerHTML=d.withdrawals.map(w=>`<tr>
+    <td>${new Date(w.created_at||w.timestamp).toLocaleDateString('pl')}</td>
+    <td style="color:var(--g);font-weight:700">${parseFloat(w.eur_amount).toFixed(2)} EUR</td>
+    <td>${parseFloat(w.sol_amount).toFixed(4)} SOL</td>
+    <td style="font-family:monospace;font-size:11px">${(w.wallet_address||'').slice(0,8)}...${(w.wallet_address||'').slice(-6)}</td>
+    <td><span class="badge ${sl[w.status]||'b-pend'}">${ll[w.status]||w.status}</span></td>
+    <td>${w.tx_hash?`<a href="https://solscan.io/tx/${w.tx_hash}" target="_blank" style="color:var(--p);font-size:11px;font-family:monospace">${w.tx_hash.slice(0,12)}... ↗</a>`:'—'}</td>
+  </tr>`).join('');
+});
+</script>
+</body></html>
